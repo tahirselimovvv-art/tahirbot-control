@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090e20">
+<title>TAHIR • Robot Control</title>
+<style>
+:root{color-scheme:dark;--bg:#090e20;--panel:#121b32;--border:#293751;--muted:#97a8c3;--blue:#57e1ff;--purple:#ab84ff;--green:#5cf0b9;--red:#ff729c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#193050 0,transparent 42%),radial-gradient(ellipse at 90% 20%,#2f1846 0,transparent 39%),var(--bg);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#ecf4ff;min-height:100vh}button,textarea{font:inherit}button{cursor:pointer;touch-action:manipulation}.shell{max-width:620px;margin:auto;padding:22px 16px 44px}.top{display:flex;align-items:center;justify-content:space-between;gap:10px}.brand{font-weight:900;letter-spacing:2.3px;font-size:24px}.brand span{color:var(--blue)}.eyebrow{text-transform:uppercase;letter-spacing:2.3px;color:var(--muted);font-size:11px;font-weight:750}.status{display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:100px;border:1px solid var(--border);background:#10192e;font-size:12px;font-weight:700}.dot{width:8px;height:8px;background:#f9b75d;border-radius:50%;box-shadow:0 0 14px #f9b75d}.status.on .dot{background:var(--green);box-shadow:0 0 14px var(--green)}.section{margin-top:20px;background:linear-gradient(135deg,#17223b,#101729);border:1px solid var(--border);border-radius:23px;padding:18px;box-shadow:0 16px 38px #0002}.connect{width:100%;background:linear-gradient(100deg,#43d8fb,#998aff);border:0;color:#06111b;font-weight:850;padding:14px;border-radius:15px;margin-top:15px;letter-spacing:.2px}.small{color:var(--muted);font-size:12px;line-height:1.6}.screen{position:relative;min-height:184px;border:6px solid #2a3855;background:#010309;border-radius:24px;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 0 35px #052e45,0 0 22px #2e7baa18;margin-top:13px}.screen:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0,transparent 6px,#ffffff05 7px);pointer-events:none}.eyes{display:flex;gap:40px;align-items:center;justify-content:center;transform:translateX(var(--shift,0px));transition:transform .35s}.eye{width:57px;height:65px;background:#ebfbff;border-radius:18px;box-shadow:0 0 24px #4bd5ff76;animation:blink 5s infinite}.screen[data-mode="SLEEP"] .eye{height:9px;border-radius:12px}.screen[data-mode="ANGRY"] .eye{clip-path:polygon(0 25%,100% 0,100% 100%,0 100%);height:54px}.screen[data-mode="SAD"] .eye{height:24px;border-radius:25px}.screen[data-mode="LOVE"] .eyes{gap:22px}.screen[data-mode="LOVE"] .eye{width:66px;height:64px;clip-path:polygon(50% 100%,0 42%,0 22%,12% 7%,30% 4%,50% 24%,70% 4%,88% 7%,100% 22%,100% 42%);border-radius:0;animation:none}.screen[data-mode="SAD"] .eyes:after{content:"💧";position:absolute;right:11%;top:63%;font-size:26px}.screen[data-mode="SLEEP"] .eyes:after{content:"Z z";position:absolute;right:7%;top:23%;font-size:23px;color:white}.screen[data-mode="TEXT"] .eyes,.screen[data-mode="DINO"] .eyes{display:none}.oledtext{display:none;color:white;font:700 22px/1.4 ui-monospace,monospace;white-space:nowrap;position:absolute;left:100%;animation:scroll 11s linear infinite}.screen[data-mode="TEXT"] .oledtext{display:block}.dino{display:none;color:white;font:700 22px ui-monospace,monospace;text-align:center}.screen[data-mode="DINO"] .dino{display:block}.foot{display:flex;justify-content:space-between;margin-top:9px;color:#8192ad;font-size:11px}.heading{font-size:18px;font-weight:800;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.cmd{border:1px solid #344460;background:#1b2b45;color:#eef6ff;border-radius:15px;padding:15px 5px;min-height:81px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;font-weight:750}.cmd:active,.cmd.selected{border-color:var(--blue);background:#1c3a57;box-shadow:0 0 0 1px #57e1ff55}.emoji{font-size:24px}.game{display:flex;gap:10px}.game button{flex:1;border:1px solid #3b5477;background:#203354;border-radius:13px;color:white;padding:13px;font-weight:750}.game .jump{background:linear-gradient(95deg,#69e5ef,#93b0ff);color:#07172b;border:0}.textbox{width:100%;height:105px;resize:vertical;border-radius:14px;border:1px solid #3b4b68;background:#0d1629;padding:14px;color:white;outline:none}.textbox:focus{border-color:var(--blue)}.send{margin-top:9px;width:100%;border:1px solid #6de6fd;background:#17384c;color:#b8f6ff;border-radius:13px;padding:12px;font-weight:800}.toast{margin-top:12px;color:var(--muted);font-size:13px;min-height:35px;line-height:1.45}.label{color:#92a9c9;font-size:12px;letter-spacing:1px;text-transform:uppercase;font-weight:700}.note{margin-top:16px;text-align:center;color:#9baac0;font-size:12px;line-height:1.6}@keyframes blink{0%,45%,49%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}@keyframes scroll{to{transform:translateX(calc(-100% - 800px))}}@media(min-width:550px){.shell{padding-top:35px}.screen{min-height:225px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top"><div><div class="eyebrow">ESP32-C3 • BLE COMMAND CENTER</div><div class="brand">TAHIR<span>BOT</span> <span style="font-size:12px;color:#a0b0ce">v1.0</span></div></div><div id="linkStatus" class="status"><span class="dot"></span><span id="statusText">Bağlı deyil</span></div></header>
+<section class="section"><div class="label">Bluetooth əlaqəsi</div><button id="connectBtn" class="connect">ᛒ &nbsp; Tahir_Robot-a qoşul</button><div id="message" class="toast" role="status" aria-live="polite">Telefonunda Bluetooth aktiv olsun. nRF Connect bağlantısını əvvəlcə ayır.</div></section>
+<section class="section"><div class="label">Canlı OLED önizləmə • 128 × 64</div><div id="screen" class="screen" data-mode="NORMAL"><div class="eyes"><div class="eye"></div><div class="eye"></div></div><span id="oledtext" class="oledtext"></span><div class="dino">🦖 ▂▂ 🌵<div style="font-size:12px;margin-top:10px">DINO RUN</div></div></div><div class="foot"><span id="modeLabel">NORMAL MODE</span><span>SSD1306 · 0x3C</span></div><p class="small">Bu ekran vizual önizləmədir. Əsl OLED-də görüntü cihazın Arduino kodundan asılıdır.</p></section>
+<section class="section"><h2 class="heading">🤖 Robot emosiyaları</h2><div class="grid"><button class="cmd selected" data-cmd="NORMAL"><span class="emoji">🤖</span>Normal</button><button class="cmd" data-cmd="LOVE"><span class="emoji">❤️</span>Sevgi</button><button class="cmd" data-cmd="ANGRY"><span class="emoji">😠</span>Əsəbi</button><button class="cmd" data-cmd="SAD"><span class="emoji">😢</span>Kədərli</button><button class="cmd" data-cmd="SLEEP"><span class="emoji">😴</span>Yuxulu</button><button class="cmd" data-cmd="DINO"><span class="emoji">🦖</span>Dino</button></div></section>
+<section class="section"><h2 class="heading">🦖 Dino oyun pultu</h2><div class="game"><button id="jump" class="jump">⬆ TULLAN</button><button id="exit">✕ ÇIXIŞ</button></div><p class="small">Əvvəl DINO düyməsinə bas, sonra TULLAN. Touch sensoru da istifadə edə bilərsən.</p></section>
+<section class="section"><h2 class="heading">💬 OLED-ə mesaj göndər</h2><textarea id="text" class="textbox" maxlength="120" placeholder="Məsələn: Salam! Men Tahirin robotuyam!"></textarea><div class="foot"><span>Standart OLED şrifti üçün sadə latın hərfləri daha uyğundur.</span><span id="count">0/120</span></div><button id="sendText" class="send">✦ Mesajı OLED-ə göndər</button><p class="small">Uzun mətn Bluetooth limitinə görə bir hissə kimi göndərilməyə bilər. Qısa mətnlə başla (məsələn: SALAM).</p></section>
+<p class="note">Android Google Chrome + HTTPS tələb olunur. Bu tətbiq internetdə serverə heç bir Bluetooth əmri göndərmir; bağlantı telefonla ESP32 arasında birbaşadır.</p>
+</main>
+<script>
+'use strict';
+const SERVICE='12345678-1234-1234-1234-123456789abc';
+const CHARACTERISTIC='12345678-1234-1234-1234-123456789abd';
+let device=null, characteristic=null, busy=false;
+const $=x=>document.getElementById(x);
+function status(text,ok){$('statusText').textContent=text;$('linkStatus').classList.toggle('on',!!ok);$('connectBtn').textContent=ok?'⏻  Bluetooth bağlantısını kəs':'ᛒ   Tahir_Robot-a qoşul';}
+function info(text){$('message').textContent=text;}
+function preview(command){let mode=['NORMAL','LOVE','ANGRY','SAD','SLEEP','DINO'].includes(command)?command:'TEXT';$('screen').dataset.mode=mode;$('modeLabel').textContent=mode+' MODE';document.querySelectorAll('.cmd').forEach(b=>b.classList.toggle('selected',b.dataset.cmd===mode));if(mode==='TEXT'){$('oledtext').textContent=command;$('oledtext').style.animation='none';requestAnimationFrame(()=>{$('oledtext').style.animation='';});}}
+function disconnected(){characteristic=null;status('Bağlı deyil',false);info('Bluetooth ayrıldı. Yenidən qoşula bilərsən.');}
+$('connectBtn').addEventListener('click',async()=>{
+ if(device?.gatt?.connected){device.gatt.disconnect();return;}
+ if(!navigator.bluetooth){info('Web Bluetooth yoxdur. Android-də Chrome istifadə et və səhifəni HTTPS üzərindən aç.');return;}
+ try{
+   info('Bluetooth cihazı seçilir...');
+   device=await navigator.bluetooth.requestDevice({filters:[{name:'Tahir_Robot'}],optionalServices:[SERVICE]});
+   device.addEventListener('gattserverdisconnected',disconnected);
+   const server=await device.gatt.connect();
+   const service=await server.getPrimaryService(SERVICE);
+   characteristic=await service.getCharacteristic(CHARACTERISTIC);
+   status('Qoşuldu',true);info('✅ Tahir_Robot qoşuldu! İndi düymələrə toxun.');
+ }catch(e){characteristic=null;status('Bağlı deyil',false);info('Qoşulma alınmadı: '+(e.message||String(e))+' • ESP32-nin açıq olduğuna və nRF Connect bağlantısının ayrıldığına bax.');}
+});
+async function send(command){
+ if(!characteristic||!device?.gatt?.connected){info('Əvvəl Tahir_Robot-a Bluetooth ilə qoşul.');return false;}
+ if(busy){info('Öncəki əmr göndərilir. Yenidən yoxla.');return false;}
+ const data=new TextEncoder().encode(command);
+ // Default ATT MTU gives 20-byte payload; shorter UTF-8 commands maximize reliability.
+ if(data.byteLength>20){info('Mətn '+data.byteLength+' baytdır. ESP32-nin hazırkı BLE ayarında 20 baytdan uzun yazı qəbul edilməyə bilər. Daha qısa yaz.');return false;}
+ busy=true;
+ try{
+   if(characteristic.properties.write && characteristic.writeValueWithResponse)await characteristic.writeValueWithResponse(data);
+   else if(characteristic.properties.writeWithoutResponse && characteristic.writeValueWithoutResponse)await characteristic.writeValueWithoutResponse(data);
+   else if(characteristic.writeValue)await characteristic.writeValue(data);
+   else throw new Error('Yazma funksiyası yoxdur');
+   info('✅ Göndərildi: '+command);
+   if(!['JUMP','EXIT'].includes(command))preview(command);
+   if(command==='EXIT')preview('NORMAL');
+   return true;
+ }catch(e){info('Göndərmə xətası: '+(e.message||String(e)));return false;}
+ finally{busy=false;}
+}
+document.querySelectorAll('[data-cmd]').forEach(b=>b.addEventListener('click',()=>send(b.dataset.cmd)));
+$('jump').addEventListener('click',()=>send('JUMP'));
+$('exit').addEventListener('click',()=>send('EXIT'));
+$('text').addEventListener('input',()=>{$('count').textContent=$('text').value.length+'/120';});
+$('sendText').addEventListener('click',()=>{const val=$('text').value.trim();if(!val){info('Əvvəl mesaj yaz.');return;}send(val);});
+if(!window.isSecureContext)info('⚠ Bluetooth üçün HTTPS lazımdır. index.html faylını GitHub Pages kimi HTTPS saytında aç.');
+</script>
+</body>
+</html>
